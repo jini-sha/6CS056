@@ -11,8 +11,11 @@
 <body>
     <x-navbar />
 
-    <main class="container">
+    <main class="container {{ request()->routeIs('login', 'register') ? 'auth-container' : '' }}">
         <x-alert />
+        @if ($errors->any() && ! request()->routeIs('login', 'register'))
+            <div class="alert alert-error" role="alert">Please correct the highlighted fields and try again.</div>
+        @endif
         {{ $slot }}
     </main>
 
