@@ -1,7 +1,13 @@
 @props(['type' => 'success'])
 
-@if(session($type))
-    <div class="alert alert-{{ $type }}">
-        {{ session($type) }}
+@if(session('success'))
+    <div class="alert alert-success" role="status">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if(session('error'))
+    <div class="alert alert-error" role="alert">
+        {{ session('error') }}
     </div>
 @endif
