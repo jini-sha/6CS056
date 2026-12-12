@@ -8,11 +8,9 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    public function index()
+   public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
-        ]);
+        return view('student.list');
     }
 
     public function create()
@@ -53,8 +51,38 @@ class StudentController extends Controller
         $student->delete();
 
         return redirect()
-            ->route('students.index')
+            ->route('student.list')
             ->with('success', 'Student deleted successfully!');
+    }
+
+    public function data(Request $request)
+    {
+        $search = $request->input('search');
+        $page = $request->input('page', 1);
+
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search) {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        $total = $query->count();
+
+        $students = $query
+            ->latest()
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        $lastPage = max(1, ceil($total / $perPage));
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => (int) $page,
+            'last_page' => $lastPage
+        ]);
     }
 
     private function rules(?Student $student = null): array

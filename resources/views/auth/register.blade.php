@@ -1,8 +1,6 @@
 <x-layouts.app title="Create account">
     <section class="auth-card">
         <h1>Create account</h1>
-        <p class="muted">Sign up to manage your courses and students.</p>
-
         <form method="POST" action="{{ route('register') }}">
             @csrf
 
