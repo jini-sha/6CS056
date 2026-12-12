@@ -1,7 +1,6 @@
 <x-layouts.app title="Create Student">
     <header class="page-heading">
         <h1>Add student</h1>
-        <p class="muted">Create a student record for the shared directory.</p>
     </header>
 
     <form action="{{ route('students.store') }}" method="POST" class="form-card">

@@ -9,12 +9,12 @@ class AdminSeeder extends Seeder
 {
 public function run(): void
 {
-User::updateOrCreate(
-[
-"name" => "Admin",
-"email" => "admin@gmail.com",
-"password" => Hash::make("Admin@123"),
-"role" => "admin"
-]);
+    User::updateOrCreate(   
+        [
+        "name" => "Admin",
+        "email" => "admin@gmail.com",
+        "password" => Hash::make("Admin@123"),
+        "role" => "admin"
+        ]);
 }
 }

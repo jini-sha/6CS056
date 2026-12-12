@@ -1,7 +1,6 @@
 <x-layouts.app title="Create Course">
     <header class="page-heading">
         <h1>Create course</h1>
-        <p class="muted">Add a course to your collection.</p>
     </header>
 
     <form action="{{ route('courses.store') }}" method="POST" class="form-card">

@@ -1,7 +1,6 @@
 <x-layouts.app title="Sign in">
     <section class="auth-card">
         <h1>Sign in</h1>
-        <p class="muted">Access your courses and student records.</p>
 
         <form method="POST" action="{{ route('login') }}">
             @csrf
@@ -24,3 +23,4 @@
         <p class="auth-switch">New here? <a href="{{ route('register') }}">Create an account</a></p>
     </section>
 </x-layouts.app>
+
