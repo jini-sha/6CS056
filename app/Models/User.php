@@ -34,4 +34,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Course::class);
     }
+
+    public function getIsAdminAttribute(): bool
+{
+    return $this->role === 'admin';
+}
 }
