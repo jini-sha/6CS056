@@ -6,15 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} | Training Institute</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
     <x-navbar />
 
-    <main class="container {{ request()->routeIs('login', 'register') ? 'auth-container' : '' }}">
+    <main class="mx-auto w-full flex-1 px-4 py-8 sm:px-6 lg:px-8 {{ request()->routeIs('login', 'register') ? 'max-w-md' : 'max-w-6xl' }}">
         <x-alert />
         @if ($errors->any() && ! request()->routeIs('login', 'register'))
-            <div class="alert alert-error" role="alert">Please correct the highlighted fields and try again.</div>
+            <div class="mb-4 rounded border border-red-200 bg-red-50 p-3 text-red-700" role="alert">Please correct the highlighted fields and try again.</div>
         @endif
         {{ $slot }}
     </main>

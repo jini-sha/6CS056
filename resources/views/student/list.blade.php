@@ -1,25 +1,25 @@
 <x-layouts.app title="Students">
-    <header class="page-heading page-heading-row">
+    <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1>Students</h1>
-            <p class="muted">Keep student contact details in one place.</p>
+            <h1 class="text-2xl font-bold">Students</h1>
+            <p class="mt-1 text-gray-600">Keep student contact details in one place.</p>
         </div>
-        <div class="page-heading-actions">
-            <div class="form-group search-group">
-                <label for="student-search">Search students</label>
-                <input type="search" id="student-search" placeholder="Search students...">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div class="w-full sm:w-auto">
+                <label class="mb-1 block text-sm font-medium" for="student-search">Search students</label>
+                <input class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-[#A3B18A] focus:outline-none focus:ring-2 focus:ring-[#A3B18A]/40" type="search" id="student-search" placeholder="Search students...">
             </div>
-            <a href="{{ route('students.create') }}" class="btn btn-primary">+ Add student</a>
+            <a href="{{ route('students.create') }}" class="rounded bg-[#A3B18A] px-4 py-2 text-center text-white hover:bg-[#89966F]">+ Add student</a>
         </div>
     </header>
-    <div class="table-wrap"><table>
+    <div class="overflow-x-auto rounded-sm border bg-white shadow-sm"><table class="w-full min-w-[650px] text-left text-sm">
         <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
+            <tr class="hover:bg-gray-50">
+                <th class="border-b bg-gray-100 px-4 py-3 font-semibold">ID</th>
+                <th class="border-b bg-gray-100 px-4 py-3 font-semibold">Name</th>
+                <th class="border-b bg-gray-100 px-4 py-3 font-semibold">Email</th>
+                <th class="border-b bg-gray-100 px-4 py-3 font-semibold">Phone</th>
+                <th class="border-b bg-gray-100 px-4 py-3 font-semibold">Actions</th>
             </tr>
         </thead>
       <tbody id="student-table-body">
@@ -91,7 +91,7 @@
             console.error(error);
 
             document.querySelector('#student-table-body').innerHTML = `
-                <tr>
+                <tr class="hover:bg-gray-50">
                     <td colspan="5">Something went wrong. Please try again.</td>
                 </tr>
             `;
@@ -104,7 +104,7 @@
 
         if (data.students.length === 0) {
             return `
-                <tr>
+                <tr class="hover:bg-gray-50">
                     <td colspan="5">No students found.</td>
                 </tr>
             `;
@@ -112,18 +112,18 @@
 
         data.students.forEach(student => {
             studentTableRows += `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${student.name}</td>
-                    <td>${student.email}</td>
-                    <td>${student.phone}</td>
-                    <td>
-                        <a class="btn" href="/students/${student.id}">View</a>
-                        <a class="btn" href="/students/${student.id}/edit">Edit</a>
-                        <form action="/students/${student.id}" method="POST" class="inline-form" onsubmit="return confirm('Delete this student?')">
+                <tr class="hover:bg-gray-50">
+                    <td class="whitespace-nowrap border-b px-4 py-3">${student.id}</td>
+                    <td class="whitespace-nowrap border-b px-4 py-3">${student.name}</td>
+                    <td class="whitespace-nowrap border-b px-4 py-3">${student.email}</td>
+                    <td class="whitespace-nowrap border-b px-4 py-3">${student.phone}</td>
+                    <td class="whitespace-nowrap border-b px-4 py-3">
+                        <a class="mr-2 text-[#68764F] hover:underline" href="/students/${student.id}">View</a>
+                        <a class="mr-2 text-[#68764F] hover:underline" href="/students/${student.id}/edit">Edit</a>
+                        <form action="/students/${student.id}" method="POST" class="inline-block" onsubmit="return confirm('Delete this student?')">
                             <input type="hidden" name="_token" value="${csrfToken}">
                             <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit" class="btn btn-danger">Delete</button>
+                            <button type="submit" class="rounded bg-red-100 px-3 py-2 text-sm text-red-700 hover:bg-red-200">Delete</button>
                         </form>
                     </td>
                 </tr>
