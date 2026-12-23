@@ -9,19 +9,12 @@
 <x-form-input name="fee" label="Fee" type="number" step="0.01" min="0"
               :value="$course->fee" />
 
-<div class="mb-4">
-    <label class="mb-1 block text-sm font-medium" for="difficulty">Difficulty</label>
-    <select class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-[#A3B18A] focus:outline-none focus:ring-2 focus:ring-[#A3B18A]/40" id="difficulty" name="difficulty">
-        @foreach(['Easy', 'Medium', 'Hard'] as $level)
-            <option value="{{ $level }}" @selected(old('difficulty', $course->difficulty) === $level)>
-                {{ $level }}
-            </option>
-        @endforeach
-    </select>
-    @error('difficulty')
-        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-    @enderror
-</div>
+<x-form-select
+    name="difficulty"
+    label="Difficulty"
+    :options="['Easy', 'Medium', 'Hard']"
+    :value="$course->difficulty"
+/>
 
 <div class="mb-4 flex items-center gap-2">
     <input type="hidden" name="is_active" value="0">
