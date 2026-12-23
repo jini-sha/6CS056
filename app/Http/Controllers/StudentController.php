@@ -51,7 +51,7 @@ class StudentController extends Controller
         $student->delete();
 
         return redirect()
-            ->route('student.list')
+            ->route('students.index')
             ->with('success', 'Student deleted successfully!');
     }
 
@@ -93,7 +93,7 @@ class StudentController extends Controller
                 'required', 'email', 'max:255',
                 Rule::unique('students')->ignore($student?->id),
             ],
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|numeric|digits_between:7,15',
             'address' => 'nullable|string|max:500',
             'date_of_birth' => 'nullable|date',
         ];
